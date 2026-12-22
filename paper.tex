@@ -1,0 +1,766 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Large sums of reciprocal distances to preceding primes},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-950-prime-distances}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 950\quad / \quad RECIPROCAL DISTANCES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Analytic number theory}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Article and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\Delta}
+\newcommand{\dif}{\mathbin{\backslash}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ex}{\operatorname{ex}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\newcommand{\vp}{\varphi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Ha}{\mathcal A}
+\newcommand{\SI}{\mathrm{SI}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ray}{\mathcal R}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Large sums of reciprocal distances\\[3pt]
+to preceding primes\par}
+\medskip
+{\large Javi Lopez}\qquad 22 December 2026
+\end{center}
+\begin{abstract}
+For $f(n)=\sum_{p<n}1/(n-p)$ over primes $p$, we show that
+$f(p+1)>2+1/4500$ at $\gg X/(\log X)^{100}$ primes $p$ in each
+sufficiently large dyadic interval. In particular $f$ has a finite
+limit point strictly above $2$. We also obtain infinitely many
+limit points of $f(n)$ outside the classical list $1+1/j$.
+We average the contribution of
+distant primes against a multidimensional sieve, then choose the
+endpoint within the sieve tuple. We give a proof of a known
+moment equivalence and use it to treat both possibilities for
+prime counts in short intervals.
+\end{abstract}
+
+\section{An unconditional bound}
+Let $\PP$ denote the primes. In 1977 Erd\H os \cite[pp.~62--63]{er77}
+described work with de Bruijn and Tur\'an on
+\[
+ f(n)=\sum_{\substack{p<n\\p\in\PP}}\frac{1}{n-p}.
+\]
+In 1981 he reported with Pomerance the limit points $1+1/j$ for
+positive integers $j$, and noted the difficulty of proving the existence
+of others \cite[pp.~25--26]{er81}. We give a point outside the closure
+of that list. Put $L=\log X$ throughout.
+\begin{thm}\label{main}
+There is an absolute $c>0$ such that, for every sufficiently large $X$,
+\[
+ \#\{p\in\PP\cap[X,2X): f(p+1)>2+1/4500\}\ \ge\ cX/L^{100}.
+\]
+The sequence $f(p+1)$, $p$ prime, has a finite limit point in
+$[2+1/4500,\,2+1/4500+1/3]$.
+\end{thm}
+This is a partial result on Erd\H os problem 950(ii) \cite{fc}.
+It gives a fixed increase, without proving that the upper limit
+is infinite. The proof uses Bombieri--Vinogradov. It requires no
+hypothesis on zeros and neither of the moment asymptotics discussed
+in Section~\ref{mom}.
+
+To see the last assertion given the count, the prime number theorem gives
+$\sum_{n\le x} f(n)\le\pi(x)(1+\log x)=(1+o(1))x$.
+If $q$ is the first prime at or after $n$, then $f(q)\le f(n)$ and
+$f(q+1)\le1+f(q)$. Thus $\liminf_{q\in\PP} f(q+1)\le2$.
+For consecutive odd primes $p<q$,
+$f(q+1)\le f(p+1)+1/(q+1-p)\le f(p+1)+1/3$,
+by keeping the unit term and moving the older primes farther away.
+Take the first upward crossings of $2+1/4500$ after successive returns
+below it, and pass to a subsequence.
+
+
+\section{Choosing the endpoint}\label{finite}
+For a finite real set $E$ write
+\[
+ g_E(p)=\sum_{\substack{q\in E\\q<p}}\frac{1}{p+1-q}.
+\]
+Fix a window $[0,D]$, $D\ge0$, and $b>0$ with $5b\ge4(D+2)$.
+For a real parameter $\ell$ define
+\[
+ c(x)=\frac{1}{\max\{b,\ b+\ell-x,\ 1+x-\ell\}}.
+\]
+For $b\ge1$ this is $1/(b+\operatorname{dist}(x,[\ell,\ell+b-1]))$.
+\begin{lem}\label{reward}
+Let $H>0$, $A\subset[0,D]$, $B\subset(-\infty,-H]$ be finite.
+If $R\ge0$ and $g_{A\cup B}(p)\le R$ for every $p\in A\cup B$, then
+\begin{equation}\label{window}
+ T+\sum_{x\in A}c(x)\le R+1/H+1/b,\qquad
+ T=\sum_{y\in B}\frac1{D+1-y}.
+\end{equation}
+\end{lem}
+\begin{proof}
+For $A=\varnothing$ and nonempty $B$ compare $T$ at the last point
+of $B$. Earlier points contribute at most $R$, and the last point
+contributes at most $1/H$. Empty sums need no estimate.
+
+Otherwise put $U=\max_{x\in A}g_A(x)$. Then $T+U\le R$ since each
+$y\in B$ contributes at least $1/(D+1-y)$ at every $x\in A$.
+We prove $\sum_{x\in A}c(x)\le U+1/b$. This holds for a singleton.
+For $x<y$ put $a=1/c(x)$, $d=1/c(y)$. Then $a,d\ge b$ and
+$1+y-x\le a+d-b$, so
+\[
+ \frac1a+\frac1d\le\frac1b+\frac1{a+d-b}
+ \le\frac1b+\frac1{1+y-x}.
+\]
+The first inequality follows on clearing denominators from
+$(a-b)(d-b)(a+d)\ge0$. This treats pairs.
+
+For $|A|\ge3$ let $M=\max A$, $P=A\dif\{M\}$ and $m=|P|\ge2$. Suppose $U<m/b$.
+At $x\in P$ the number of earlier points is at most $(x+1)U$.
+Counting pairs in $P$ yields
+\[
+ \sum_{x\in P}(x+1)\ge b(m-1)/2\ge bm/4.
+\]
+Consequently $\sum_{x\in P}(M+1-x)\le m(D+2-b/4)\le mb$.
+Cauchy's inequality gives $g_A(M)\ge m/b$, a contradiction.
+Now use $c(x)\le1/b$.
+\end{proof}
+The term $1/H$ allows the same bound in a window containing no prime
+shifts. This is important because our sieve first controls an average
+over all windows.
+
+\section{A mixed average}
+Let $\HH=(h_1,\ldots,h_k)$ be distinct integers in $[0,D]$, $k\ge2$,
+admissible in the sense that they miss at least one class modulo
+each prime. Write $\D_k=\{t\in\mathbb R_{\ge0}^k:\sum t_i\le1\}$.
+For real functions of bounded support in the positive orthant set
+\[
+ I(F)=\int F^2,\qquad J_i(F)=\int\left(\int_0^\infty F(t)\,dt_i\right)^2
+ \prod_{j\ne i}dt_j,\qquad
+ M_k=\sup_{\substack{0\ne F\in L^2\\ \supp F\subset\D_k}}
+ \frac{\sum_i J_i(F)}{I(F)}.
+\]
+We give the required properties of the Maynard--Tao weights
+\cite{may,poly} explicitly. Put $W=\prod_{p\le\log\log\log X}p$.
+Write $\tau$ for the divisor function and $\vp$ for Euler's totient.
+
+\begin{lem}\label{weights}
+For $0<\beta<M_k/4$ there exist $0<\sigma<1/4$ and weights
+$\nu(n)\ge0$ on $X\le n<2X$ such that
+\begin{equation}\label{mass}
+ S=\sum_n\nu(n)\asymp X/L^k,\qquad
+ \sum_n\nu(n)\1_{\PP}(n+h_i)\ge(\beta/k+o(1))S\quad(1\le i\le k).
+\end{equation}
+On this interval,
+\begin{equation}\label{expand}
+ \nu(n)=\sum_{q\le WX^{2\sigma}}\sum_{c\bmod q}
+ A_{q,c}\1_{n\equiv c\bmod q},\qquad
+ \sum_{c\bmod q}\abs{A_{q,c}}\ll W\tau(q)^{2k}.
+\end{equation}
+Uniformly $\nu(n)\le X^{o(1)}$. Call $n$ rough if no $n+h_i$ has a
+prime divisor at most $X^\kappa$. For fixed $0<\kappa<1/(10k)$,
+\[
+ \sum_{n\ \mathrm{not\ rough}}\nu(n)\ll\kappa S,\qquad
+ \max_{n\ \mathrm{rough}}\nu(n)\ll_\kappa1,
+\]
+with the first implied constant independent of $\kappa$.
+\end{lem}
+\begin{proof}
+Choose a test with ratio $>4\beta$ and contract its support by a
+factor below $1/4$ with the new ratio still $>\beta$, since the
+ratio scales linearly. Approximate the contracted test in $L^2$
+by a finite sum $G=\sum_v c_v\prod_i g_{vi}(t_i)$ of smooth product
+functions, each with $\sum_i\sup\supp g_{vi}<\sigma<1/4$.
+One can first use small axis-parallel boxes and then smooth their
+indicators. The $J_i$ are continuous on a common bounded box by
+Cauchy's inequality, so retain the strict ratio.
+
+On each permitted class modulo $W$ (all shifts coprime to $W$) use
+the square
+\[
+ \left(\sum_v c_v\prod_i\sum_{d\mid n+h_i}
+  \mu(d)G_{vi}(\log d/L)\right)^2,\qquad
+ G_{vi}(t)=\int_t^\infty g_{vi}(u)\,du.
+\]
+Set it to zero elsewhere. With $B_0=L\vp(W)/W$, Theorems 3.5(i)
+and 3.6(i) of \cite{poly} give on each such class the respective
+masses
+\[
+ \frac{X}{WB_0^k}\big(J_i(G)+o(1)\big)\quad\text{for a prime shift }i,
+ \qquad
+ \frac{X}{WB_0^k}\big(I(G)+o(1)\big)\quad\text{in total}.
+\]
+Indeed the two supports in each cross term sum to less than $2\sigma$,
+so in Theorem 3.5(i) one can use Bombieri--Vinogradov with any
+level strictly between $2\sigma$ and $1/2$. For a prime shift the
+divisor sum is $G_{vi}(0)$, and the prime weight $\log(n+h_i)$ in
+that theorem can be removed after forming the nonnegative square.
+Here $B_0 W/(\vp(W)L)=1$.
+
+The asymptotics are uniform in the permitted class. Their number is
+$W\prod_{p\mid W}(1-\rho_p/p)\asymp W(\vp(W)/W)^k$, where
+$\rho_p$ counts distinct shifts modulo $p$ and equals $k$ for
+all large $p$. Sum over classes, then average the resulting
+nonnegative weights over all permutations of the test coordinates
+to obtain \eqref{mass}.
+
+Each product of divisors in one half of the square is at most
+$X^\sigma$. Fixing the $2k$ divisors and the class modulo $W$
+gives at most one progression, of modulus their least common
+multiple with $W$. Every divisor divides this modulus. This
+proves \eqref{expand}. The divisor bound gives the pointwise
+estimate, and on rough inputs each shift has $O(1/\kappa)$ prime
+factors. Finally, bound each square by a fixed multiple of the
+sum of squares of its product terms. Apply \cite[Proposition 4.2,
+(49)]{poly} to each with exponents $2$ and no divisor factors,
+then sum over shifts and permitted classes.
+\end{proof}
+\begin{lem}\label{cross}
+Fix $0<a<1/2$, put $H=X^a,\ Y=X^{1-a}$, and write
+\[
+ T(n)=\sum_{H\le u\le Y}\frac{\1_{\PP}(n-u)}{u+D+1}.
+\]
+Then $T(n)\ll_a1$ on $[X,2X)$ and
+$\sum_n\nu(n)T(n)=(1-2a+o(1))S$.
+\end{lem}
+\begin{proof}
+The first estimate follows by Brun--Titchmarsh on dyadic intervals
+of $u$, each contributing $O(1/\log H)$. For the average let
+$Q=WX^{2\sigma}$ and $J_u=\int_{X-u}^{2X-u}dt/\log t$.
+By \eqref{expand},
+\[
+ S=X\sum_{q,c}\frac{A_{q,c}}q+O(X^{2\sigma+o(1)}).
+\]
+For every $B>0$, uniformly for $H\le u\le Y$,
+\begin{equation}\label{bv}
+ P_u:=\sum_n\nu(n)\1_{\PP}(n-u)
+ =J_u\sum_{q,c}A_{q,c}\frac{\1_{(c-u,q)=1}}{\vp(q)}
+  +O_B(X/L^B).
+\end{equation}
+Indeed, noncoprime progressions give zero since $n-u>Q$. If $E(q)$ is
+the maximum prime-count error with the logarithmic integral over
+reduced classes and endpoints up to $2X$, Bombieri--Vinogradov
+gives $\sum_{q\le Q}E(q)\ll_A X/L^A$ for every $A$, since $2\sigma<1/2$.
+Trivially $E(q)\ll X/\vp(q)$. Cauchy's inequality bounds the error by
+\[
+ O\left(W\Big(\sum_{q\le Q}E(q)\Big)^{1/2}
+ \Big(X\sum_{q\le Q}\tau(q)^{4k}/\vp(q)\Big)^{1/2}\right).
+\]
+The inner divisor sum is $L^{O_k(1)}$ by the Euler product upper
+bound, which proves \eqref{bv}.
+
+Multiply \eqref{bv} by $X/(LJ_u)=1+O(1/L)$. We can absorb the
+relative error on the nonnegative $P_u$ side after summing. On the
+other side the factor in front of the signed sum is now exactly $X/L$.
+By inclusion-exclusion and partial summation,
+\[
+ \sum_{H\le u\le Y}\frac{\1_{(c-u,q)=1}}{u+D+1}
+ =\frac{\vp(q)}q\sum_{H\le u\le Y}\frac1{u+D+1}
+   +O(\tau(q)/H).
+\]
+After multiplication by $|A_{q,c}|/\vp(q)$ the total error here
+is $\ll L^{O_k(1)}/H$. The harmonic sum is $(1-2a)L+O(1)$ and
+the accumulated error from \eqref{bv} is $O_B(X/L^{B-1})$. Using
+the formula for $S$ gives the assertion.
+\end{proof}
+\section{From the average to many primes}
+\begin{thm}\label{general}
+Use the window parameters of Lemma~\ref{reward}, and let
+$\HH\subset[0,D]$ be an admissible $k$-tuple. If
+\[
+ 0<\delta<\frac{M_k}{4k}\sum_i c(h_i)-\frac1b,
+\]
+then $\gg X/L^k$ primes $p\in[X,2X)$ have $f(p+1)>2+\delta$.
+The implied constant may depend on all fixed parameters.
+\end{thm}
+\begin{proof}
+Assume the contrary and pass to a sequence with
+$|\Ha|=o(X/L^k)$, where $\Ha$ is the set of primes in the conclusion.
+Fix $a,\beta,\kappa$ as in Lemmas~\ref{weights} and \ref{cross}.
+Restrict to $X+2Y\le n<2X-D$. Take
+\[
+ A=\{h_i:n+h_i\in\PP\dif\Ha\},\qquad
+ B=\{-u:H\le u\le Y,\ n-u\in\PP\dif\Ha\}.
+\]
+For $x\in A\cup B$ the prime $p=n+x$ lies in $[X,2X)\dif\Ha$,
+so $g_{A\cup B}(x)\le f(p+1)-1\le 1+\delta$. Lemma~\ref{reward} gives
+\begin{align*}
+ T(n)+\sum_i c(h_i)\1_{\PP}(n+h_i)
+ &\le 1+\delta+1/H+1/b\\
+ &\quad+\sum_{H\le u\le Y}\frac{\1_{\Ha}(n-u)}{u+D+1}
+       +\sum_i c(h_i)\1_{\Ha}(n+h_i).
+\end{align*}
+
+Sum with weight $\nu(n)$ over rough $n$ in this interior interval.
+The final sum costs $O_\kappa(|\Ha|)$ by Lemma~\ref{weights}. For
+a fixed $p\in\Ha$, there are $O_{\kappa,a}(U/L)$ rough $n=p+u$
+with $U\le u<2U$, $H\le U\le Y$. Indeed, it suffices to sieve
+$n+h_1$ alone, as in Lemma~\ref{sieve} below with one shift.
+Weighting by $1/U$ and summing $O(L)$ intervals bounds the total
+cost of the preceding sum by $O_{\kappa,a}(|\Ha|)$ as well.
+Both costs are $o(S)$.
+
+On the left we can restore the nonrough inputs at a cost
+$O_a(\kappa)S$ by the two lemmas, with the tuple and test fixed.
+The boundary strips cost $O_a((Y+D)X^{o(1)})=o(S)$. Divide by
+$S$ and let $X$ tend to infinity. Thus
+\[
+ 1-2a+\frac{\beta}{k}\sum_i c(h_i)
+ \le 1+\delta+1/b+O_a(\kappa).
+\]
+First let $\kappa$ tend to zero, then let $a$ tend to zero and
+$\beta$ tend to $M_k/4$. The resulting inequality contradicts the choice
+of $\delta$.
+\end{proof}
+
+\subsection*{Numerical specialization}
+Use $D=574$, $b=465$, $\ell=52$, $k=100$, and the offsets
+\begin{center}\small
+$\begin{array}{rrrrrrrrrr}
+0&4&6&10&12&16&34&40&46&52\\
+54&60&66&72&76&82&84&90&94&100\\
+102&112&114&124&126&132&136&142&150&154\\
+156&160&166&180&184&186&192&202&210&214\\
+216&222&234&244&250&256&264&270&276&280\\
+282&286&294&310&312&322&324&336&340&342\\
+352&360&364&366&370&376&384&390&396&406\\
+412&420&424&426&430&432&444&450&454&462\\
+466&472&474&480&490&492&496&502&510&514\\
+516&520&522&532&534&544&546&550&556&574
+\end{array}$
+\end{center}
+For primes through $100$ in increasing order, missing residues are
+\[
+ 1,2,3,1,9,5,11,11,1,1,13,24,26,5,24,9,5,13,19,7,7,9,2,7,1.
+\]
+Larger primes are automatic. We have $5b\ge4(D+2)$ and, by rational
+arithmetic,
+\[
+ \frac{4.4642}{400}\sum_i c(h_i)-\frac1{465}
+ =0.00022411249\ldots>1/4500.
+\]
+Table 3 of \cite{poly} gives $M_{100}\ge4.46424$. The weaker
+$M_{100}>4.4642$ suffices for Theorem~\ref{main}. We include a
+separate certificate for it.
+\subsection*{Exact certificate for the simplex constant}
+Use the Krylov method of \cite{poly}. On $\D_k$ write
+$t_0=1-\sum_{i=1}^k t_i$, and let $\mathcal L_i$ integrate in
+$t_i$ from $0$ to $t_0+t_i$, leaving the other ordinary coordinates
+fixed. Put $\mathcal L=\sum_i\mathcal L_i$. By Fubini this operator
+is self-adjoint and $\langle F,\mathcal L F\rangle=\sum_i J_i(F)$.
+Define
+\[
+ w_j=(k+j)!\langle 1,\mathcal L^j1\rangle .
+\]
+In barycentric coordinates use the monomials
+$\prod_{i=0}^k t_i^{a_i}/a_i!$, of total degree $j$. Their common
+integral is $1/(k+j)!$. By the beta integral and the binomial theorem
+$\mathcal L_i$ replaces the two divided powers at $0,i$ by
+\[
+ \frac{(t_0+t_i)^{a_0+a_i+1}}{(a_0+a_i+1)!}
+  =\sum_{b+c=a_0+a_i+1}\frac{t_0^b}{b!}\frac{t_i^c}{c!}.
+\]
+Thus $w_j$ is the sum of integer coefficients after $j$ steps.
+Store the total coefficient at each sorted list of positive ordinary
+exponents. To advance from degree $j$ remove one ordinary exponent
+with its multiplicity, counting zeros as $k$ minus the list length.
+If the remaining list has sum $s$, restore an exponent of each
+size from $0$ through $j+1-s$ once, with the slack making up the
+new degree. This recurrence counts each labelled choice exactly once.
+At $k=100$ it starts with $1,200,50100,14100000$.
+
+With the $25$ integers $z_i$ of
+\href{\repo/blob/main/checks/polynomial.txt}{\texttt{checks/polynomial.txt}}
+in increasing degree, the test $F=\sum_{i=0}^{24}z_i\mathcal L^i1$ gives
+\[
+ M_{100}\ \ge\
+ \frac{\sum_{i,j}z_i z_j w_{i+j+1}/(101+i+j)!}
+      {\sum_{i,j}z_i z_j w_{i+j}/(100+i+j)!}
+ = 4.46424947846\ldots >4.4642.
+\]
+Multiplying both sums by $149!$ suffices for the exact comparison,
+including the positivity of the denominator.
+\section{Moments and intervals}\label{mom}
+In this section $X$ is an integer. Let $N$ denote the number of primes
+in $[X,2X)$. Use $\E_{\mathbb Z}$ and $\E_{\PP}$ for averages over
+integers and primes, respectively, in this interval.
+For each fixed $0<a<1$, put $H=\floor{X^a}$ and partition
+$[X,2X)$ into consecutive blocks of length $H$, truncating the last.
+Write $m_i$ for their prime counts. Consider
+\[
+ \tag{B}\label{block}
+ \sum_i(m_i-H/L)^2=o(XH/L^2)\qquad(0<a<1\text{ fixed}).
+\]
+Also let $\SI$ mean that at each such scale the number of primes
+in $[t,t+H)$ is asymptotic to $H/L$ in probability for uniform
+integer $t\in[X,2X)$. Brun--Titchmarsh gives a uniform relative
+upper bound at each fixed power, so one can equivalently use
+relative mean square.
+
+\begin{thm}\label{equiv}
+The following conditions are equivalent.
+\begin{align*}
+ \mathrm{(I)}\ &\sum_{n<x} f(n)^2\sim x,
+ &\mathrm{(P)}\ &\sum_{p<x} f(p)^2\sim\pi(x),\\
+ \mathrm{(F)}\ &\sum_{p<x} f(p)\sim\pi(x),
+ & &\eqref{block},\quad \SI .
+\end{align*}
+Here $p$ runs over primes. Each condition also implies
+$\E_{\mathbb Z}|f-1|^r+\E_{\PP}|f-1|^r=o(1)$ for every fixed $r>0$.
+\end{thm}
+
+The equivalence of (I), (P), (F) and the short-interval criterion
+already appears in Ecam70's note \cite[eqs.~(2), (9)--(11)]{ecam}.
+For context on (I), see \cite{fc,gor,cao}, including Cao's earlier
+short-interval implication. We give a proof by comparing two
+convex kernels, extend the conclusion to all fixed moments and
+use both sides of the equivalence in Section~7. We assume none of
+these asymptotics unconditionally.
+
+\subsection*{Necessity for prime averages}
+Suppose $\E_{\PP}f\le 1+o(1)$, as follows from (F) by dyadic
+subtraction, or from (P) by subtraction and Cauchy's inequality.
+Then
+\[
+ E:=\sum_{\substack{X\le q<p<2X\\p,q\in\PP}}\frac1{p-q}
+ \le (1+o(1))N.
+\]
+If $m$ primes lie in an interval of length $V\ge m$, then the
+$m-j$ differences at index distance $j$ have sum at most $jV$
+by telescoping. They contribute at least $(m-j)^2/(jV)$
+to the energy. Over the whole interval take only $j\ge H$, for
+a contribution at least
+\[
+ \frac{N^2}{X}\big(\log(N/H)-O(1)\big)=(1-a+o(1))N.
+\]
+All within-block pairs remain available. Summing from $j=1$
+in each block with $m_i\ge H/L^2$ gives at least
+\[
+ (a-o(1))\frac{L}{H}\sum_{m_i\ge H/L^2}m_i^2.
+\]
+The other blocks contribute $o(XH/L^2)$ to the sum of squares.
+Thus $\sum m_i^2\le(1+o(1))XH/L^2$, which gives \eqref{block}
+on expanding the squares using $N\sim X/L$. In particular
+\begin{equation}\label{alternative}
+ \text{if \eqref{block} fails, then}\qquad
+ \limsup_{X\to\infty}\E_{\PP}f>1.
+\end{equation}
+\subsection*{Necessity for the integer second moment}
+Assume (I). Expand the dyadic sum of $f(n)^2$, retaining only
+cross terms for $X\le p<q<2X$. Before doubling, a pair with $d=q-p$
+contributes at least
+\[
+ g(d)-\frac2{2X-q},\qquad g(t)=\frac{\log(5+t)}{5+t}.
+\]
+Indeed $\sum_{u\ge1}1/(u(u+d))=(\sum_{j=1}^d1/j)/d\ge g(d)$,
+and the omitted tail is bounded by the sum of inverse squares
+starting at $2X-q$. The total boundary loss is
+$O(N\log L)=o(X)$ by Brun--Titchmarsh on dyadic intervals in
+$2X-q$.
+
+Since $g$ is convex and decreasing, the same telescoping bound
+and Jensen's inequality give at index distance $j$ the contribution
+\[
+ (m-j)g\left(\frac{jV}{m-j}\right)\ge
+ \frac{(m-j)^2\log j}{V(j+5)}.
+\]
+Summing over $1\le j<m$ gives at least
+$\frac{m^2}{V}(\frac12\log^2m-O(\log(2m)))$, by expanding
+$(m-j)^2$. Over the entire interval, starting at $H$ instead,
+we get at least
+$\frac{N^2}{X}(\frac12(\log^2N-\log^2H)-O(\log N))$.
+Doubling and adding the within-block contributions as before yields
+\[
+ (1+o(1))X\ge(1-a^2-o(1))X+
+     (a^2-o(1))\frac{L^2}{H}\sum_{m_i\ge H/L^2}m_i^2 .
+\]
+This proves \eqref{block}.
+
+\subsection*{Sliding intervals}
+Under \eqref{block}, fit the interval $[t,t+H)$ by full blocks of
+length $\floor{X^{a/2}}$. The two ends have total length
+$O(X^{a/2})=o(H/L)$. The average absolute error from full blocks
+is $o(H/L)$ by Cauchy's inequality, since each is used by at most
+$H$ intervals. The $O(H)$ starts crossing $2X$ are negligible.
+This gives $\SI$. Conversely fix $0<\eta<1/2$. Average the sliding
+counts over starts in the first $\floor{\eta H}$ places of each
+full $H$-block. By $\SI$ and the uniform bound the mean relative
+absolute error of these averages is $o_\eta(1)$. Their difference
+from the actual block counts is $O_a(\eta H/L)$ by Brun--Titchmarsh
+on the end pieces of length at most $\floor{\eta H}$, with constant
+independent of fixed $\eta$ for large enough $X$. Let $\eta$ go to
+zero. Uniform boundedness gives \eqref{block}, the truncated last
+block being negligible.
+\section{Controlling short distances}
+We record the upper bound used above and needed for higher moments.
+For fixed $r\ge1$ put
+$W_r(v)=\prod_{p\mid v,\,p>r}(1-r/p)^{-1}$ for $v\ne0$.
+Empty products are one.
+\begin{lem}\label{sieve}
+Let $s_1,\ldots,s_r$ be distinct integers,
+$\Delta=\prod_{i<j}|s_i-s_j|$. In any interval of length $U\ge X^a$,
+with fixed $a,\kappa>0$, the number of $n$ such that all $n+s_i$
+avoid prime divisors up to $X^\kappa$ is
+$\ll_{a,\kappa,r} U L^{-r}W_r(\Delta)$. The constant is uniform
+in the shifts.
+\end{lem}
+\begin{proof}
+Put $Z=X^{\min(\kappa/2,a/10)}$ and $P=\prod_{r<p\le Z}p$.
+Write $\rho_p$ for the number of distinct residues of the shifts
+modulo $p$. On divisors of $P$ define multiplicative functions by
+$g(p)=\rho_p/p$, $h(p)=g(p)/(1-g(p))$. All indices below divide $P$.
+Put
+\[
+ G=\sum_{d\le Z}h(d),\qquad
+ \lambda_d=\frac{\mu(d)}{Gg(d)}\sum_{\substack{v\le Z\\d\mid v}} h(v).
+\]
+Thus $\lambda_1=1$, $|\lambda_d|\le d$, and $\lambda_d=0$ if $d>Z$.
+Majorize the sifted indicator by the square of the sum of $\lambda_d$
+over $d\mid\prod_i(n+s_i)$. Counting by residues gives at most
+\[
+ U\sum_{d,e}\lambda_d\lambda_e g([d,e])+O(Z^6)
+       =U/G+O(Z^6).
+\]
+Here $[d,e]$ is the least common multiple. There are at most $Z^2$
+residues per pair. For the identity use
+$1/g((d,e))=\sum_{v\mid(d,e)}1/h(v)$ and
+$\sum_{d:\,v\mid d}\lambda_d g(d)=\mu(v)h(v)/G$ for $v\le Z$, the
+last sum being over multiples of $v$ by M\"obius inversion.
+
+On divisors composed only of primes up to $Z^{1/(4r)}$, the full
+$h$-mass is
+$\prod_{r<p\le Z^{1/(4r)}}(1-\rho_p/p)^{-1}
+ \gg_r (\log Z)^r/W_r(\Delta)$
+by Mertens' theorem, since $\rho_p=r$ unless $p\mid\Delta$.
+Under the corresponding probability law, the mean of $\log d$
+is $\sum_{r<p\le Z^{1/(4r)}}g(p)\log p\le(1/4+o(1))\log Z$.
+Thus at least half the mass has $d\le Z$ for large $X$.
+This proves the bound, since $Z^6=o(U/L^r)$.
+\end{proof}
+
+For fixed $r,t\ge1$, write $W_r(v)^t=\sum_{d\mid v}b(d)$.
+The coefficients are nonnegative, multiplicative and supported
+on squarefree integers, with $b(p)\ll_{r,t}1/p$. Thus
+$\sum b(d)/d<\infty$ and
+\begin{equation}\label{harm}
+ \sum_{1\le h\le V}\frac{W_r(h)^t}{h}\ll_{r,t}\log(2V),
+ \quad
+ \sum_{1\le h<j\le V}\frac{W_r(j-h)^t}{hj}\ll_{r,t}\log^2(2V).
+\end{equation}
+For the second bound write $j=h+du$ and use $j\ge du$.
+The first bound also holds with $W_r(h+c)$ for a fixed integer
+$c$, omitting $h+c=0$, with a constant allowed to depend on $c$.
+Indeed for $h>2|c|$ compare $1/h$ with $1/(h+c)$.
+\begin{lem}\label{short}
+For each fixed integer $r\ge2$ and $0<a<1$, $H=\floor{X^a}$,
+\[
+ \E\left(\sum_{1\le h\le2H}\frac{\1_\PP(n-h)}h\right)^r
+ \le C_r a^r+o(1),
+\]
+where $\E$ is either $\E_{\mathbb Z}$ or $\E_{\PP}$. The constant
+$C_r$ is independent of $a$.
+\end{lem}
+\begin{proof}
+Expand by distinct distances $h_1,\ldots,h_d$ with multiplicities
+$e_i\ge1$ summing to $r$. For integer endpoints apply
+Lemma~\ref{sieve} to the shifts $-h_i$, for prime endpoints add
+shift zero. Here the interval has length $X$ and the shifts required
+to be prime all give values above $X^{1/4}$ for large $X$.
+Thus we can use parameters $1,1/4$ in that lemma. After
+normalization each term is at most
+\[
+ \frac{O_r(1)}{L^d}
+ \prod_i \frac{W_s(h_i)}{h_i}
+ \prod_{i<j} W_s(h_j-h_i)
+ \prod_i h_i^{1-e_i},
+\]
+where $s=d$ or $d+1$ according to the measure. On the probability
+space of independent $h_i\le2H$ with masses proportional to $1/h_i$,
+set the integrand to zero at coincidences. Each $W_s$ factor has
+bounded moments of every fixed order by \eqref{harm}. H\"older's
+inequality therefore gives $O_r((\log(2H)/L)^r)$ when $d=r$.
+If $d<r$, at least one extra factor $1/h_i$ has norm $o(1)$ in
+every fixed finite $L^t$, so H\"older gives $o(1)$ instead.
+\end{proof}
+
+\subsection*{Sufficiency in Theorem~\ref{equiv}}
+Assume \eqref{block}. Fix an integer $r\ge2$ and $0<a<1$.
+For primes before $X$, their contribution to $f(n)$ is
+$O(1/\sqrt L)$ once $n\ge X+X/\sqrt L$, by the prime number
+theorem. The remaining initial segment has relative mass
+$O(1/\sqrt L)$ for each measure by Brun--Titchmarsh. Uniformly
+$f(n)\ll\log L$ by applying the same inequality in dyadic distance
+ranges, treating the first few distances trivially. Hence the old
+contribution tends to zero in both $L^r$ norms.
+
+Index the blocks starting from one. For $n$ in block $i$, the
+contribution of blocks $1$ through $i-2$ is
+\[
+ \sum_{j=2}^{i-1}\frac{m_{i-j}}{jH}+O_a(1/L),
+\]
+since $m_i\ll_a H/L$ and $\sum_{j\ge2}j^{-2}<\infty$.
+In this formula replace all $m_i$ by $H/L$. By \eqref{block}
+the vector $(m_i L/H-1)$ tends to zero in block mean square.
+Its convolution with $1/(jL)$ for $2\le j\le\lceil X/H\rceil$
+does too, by the bounded $\ell^1$ norm of the kernel.
+The uniform block bounds transfer this to both measures and all
+fixed finite moments. The resulting deterministic sum tends to
+$1-a$ outside the first $\lceil X/(HL)\rceil$ blocks, whose
+relative mass tends to zero. This also proves convergence in
+block mean of the $r$th power of the absolute error.
+
+The current and preceding blocks contribute at most the sum in
+Lemma~\ref{short}. The triangle inequality gives
+$\limsup\|f-1\|_r\le(1+C_r^{1/r})a$ for each measure.
+Now let $a$ decrease to zero. Smaller exponents follow by
+monotonicity of norms on a probability space. Passing from dyadic
+intervals to initial segments (rounding endpoints costs $O((\log L)^r)$ per interval) proves the remaining implications
+of Theorem~\ref{equiv}.
+\section{Infinitely many further limit points}
+\begin{thm}\label{points}
+Unconditionally, the sequence $f(n)$ has infinitely many distinct
+finite limit points outside $\{1\}\cup\{1+1/j:j\in\mathbb N,\ j\ge1\}$.
+More precisely, at least one of the following conclusions holds.
+\begin{enumerate}
+\item For every positive integer $d$, there are rational limit
+points strictly above $1+1/d$ and arbitrarily close to it.
+\item For some finite $\lambda>1$, every $\lambda+1/d$ with
+$d$ a positive integer is a limit point.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+First suppose \eqref{block} fails. We have
+$\E_{\PP} f^2=O(1)$ unconditionally. Indeed use Lemma~\ref{short}
+with $a=1/2$ and $r=2$, and the uniform dyadic Brun--Titchmarsh
+bound for all remaining distances. By \eqref{alternative} choose
+a sequence with $\E_{\PP} f>1+2\eta$ for a fixed $\eta>0$. For
+$C$ sufficiently large, $f>C$ contributes less than $\eta/2$
+to this average. Consequently a positive proportion of the primes
+in each such interval have $1+\eta<f(p)\le C$.
+
+For fixed $R$, only $o(N)$ primes have another prime within distance
+$R$, by Lemma~\ref{sieve} on each of the $2R$ nonzero displacements.
+Choose a sequence of the indicated primes with both adjacent gaps
+tending to infinity. On a subsequence $f(p)$ tends to a finite
+$\lambda\ge1+\eta$. For fixed $d\ge1$, the prime $p$ contributes
+$1/d$ to $f(p+d)$ and eventually no new primes intervene.
+The change in the earlier sum is bounded by
+$d\sum_{j\ge p-p^-}j^{-2}=o(1)$, where $p^-$ is the preceding
+prime. This proves the second conclusion.
+
+Now suppose \eqref{block} holds. Fix any positive integer $m$ and
+multiply the $100$ offsets in Section~4 by $m$. The new tuple is
+admissible, since a prime dividing $m$ sees only residue zero and
+otherwise multiplication permutes the residues. Denote the scaled
+offsets by $s_i$. Apply Lemma~\ref{weights} with $\beta>1$ and
+then take $\kappa$ small enough. There are $\gg_m X/L^{100}$ rough
+inputs with at least two primes among the shifts. Indeed the total
+weighted number of prime shifts exceeds $S$ by a fixed fraction of
+$S$, the nonrough loss can be made smaller than half that excess,
+and rough weights are bounded. Fix an exact pattern $J$ of prime
+indices, $|J|\ge2$, occurring at $\gg_m X/L^{100}$ such inputs
+along a subsequence. Put $s_*=\max_{i\in J}s_i$. We claim that
+for every fixed integer $d\ge1$ a limit point is
+\begin{equation}\label{pattern}
+ 1+\frac1d+\sum_{\substack{i\in J\\s_i<s_*}}\frac1{d+s_*-s_i}.
+\end{equation}
+Evaluate $f(v)$ at $v=n+s_*+d$. Discard the $O(H+s_*+d)$ inputs
+for which $v$ is within $H$ of either boundary or outside $[X,2X)$.
+For fixed $0<a<1$, the distant blocks at $v$ contribute $1-a+o(1)$
+in mean absolute error on the retained inputs. To see the transfer,
+the block-wise approximation in the proof of Theorem~\ref{equiv}
+has vanishing mean absolute error over blocks and a uniform
+$O_a(1/L)$ remainder. Each block contains at most
+$O_{a,\kappa,m}(H/L^{100})$ eligible values of $v$ by
+Lemma~\ref{sieve}, since $n$ is rough. The old primes before $X$
+also contribute $o(1)$ on average. Use the same initial strip as
+before, now estimating its share by the block bound.
+
+The marked primes all lie in the current or preceding block once
+$H>s_*+d$. The other prime contributions there have mean
+$O_{m,\kappa,d}(a)+o(1)$. Indeed omit every $h$ for which
+$v-h=n+s_i$ for some $i$, since all these primes are accounted
+for by the pattern. For the other $1\le h\le2H$, impose both
+roughness and primality of $v-h$. Lemma~\ref{sieve} with $101$
+shifts and interval length $X$ bounds the mean contribution in
+question by a constant depending on $m,\kappa$ times
+\[
+ \frac1L \sum_{h\le 2H}^{*}\frac1h
+   \prod_{i=1}^{100} W_{101}(h+s_i-s_*-d)
+ \ll_{m,\kappa,d}\frac{\log(2H)}{L},
+\]
+where the star denotes the omissions. This uses
+\eqref{harm} and H\"older's inequality. The bound is uniform
+in the fixed choice of $a$, since this time the sieve interval
+has full length. Thus the mean absolute deviation from
+\eqref{pattern} has upper limit $O_{m,\kappa,d}(a)$ for every
+$a>0$ sufficiently small, on the retained inputs. Taking $a$
+arbitrarily small proves the claim by a diagonal choice of inputs.
+The last sum in \eqref{pattern} lies in $(0,99/m]$. Letting $m$
+grow proves the first conclusion.
+
+In either case infinitely many values avoid the stated list,
+which has no accumulation point above $1$.
+\end{proof}
+\section{Verification and attribution}
+The \href{\repo}{accompanying repository} contains
+the article, source, numerical witnesses, two exact-arithmetic
+programs and a Lean 4 project. The entry point
+\texttt{Audit950.finite} verifies Lemma~\ref{reward}, including
+the case with no marked point. The integer recurrence and rational
+comparisons are checked separately in C++ and Python. Neither
+those programs nor the analytic proofs are part of the Lean
+formalization.
+
+Javi Lopez directed the project. An initial investigation with
+Anthropic Claude drew attention to evaluating the sum just after a
+prime. The proofs, numerical work, formalization, checks and writing
+were developed with extensive use of OpenAI Codex (GPT-6).
+The historical reference \cite{er81} was located through the
+working report \cite{epad}.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{cao} W. Cao,
+\href{https://github.com/google-deepmind/formal-conjectures/issues/9191}{discussion of the short-interval implication for problem 950}
+and \href{https://github.com/williamcao9854-cell/erdos950-short-interval-barrier/tree/2e0c5b94c9f490a5c1a22af0e0d4e2a0e2fc724c}{associated Lean development}, 2026.
+\bibitem{ecam} Ecam70,
+\href{https://github.com/Ecam70/erdos-950-notes/blob/504032850a753baa01c1d63f8d2fb76aab7b2e95/erdos-950.pdf}{Harmonic distances to smaller primes}, online note, 2026.
+\bibitem{er77} P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1977-27.pdf}{Problems and results on combinatorial number theory III},
+in \emph{Number Theory Day}, Lecture Notes in Mathematics \textbf{626}
+(1977), 43--72.
+\bibitem{er81} P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1981-09.pdf}{Many old and on some new problems of mine in number theory},
+\emph{Congressus Numerantium} \textbf{30} (1981), 3--27.
+\bibitem{epad} Erd\H os Problem a Day,
+\href{https://erdosproblemaday.com/report/950}{Reciprocals of distances to primes, working report on 950}, 2026.
+\bibitem{fc} Google DeepMind and contributors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/950.lean}{Formal Conjectures, Erd\H os problem 950}, and
+\href{https://www.erdosproblems.com/950}{the catalogue entry}.
+\bibitem{gor} O. Gorodetsky,
+\href{https://mathoverflow.net/a/508499}{MathOverflow answer 508499}.
+\bibitem{may} J. Maynard,
+\href{https://arxiv.org/abs/1311.4600}{Small gaps between primes},
+\emph{Ann. of Math.} (2) \textbf{181} (2015), 383--413.
+\bibitem{poly} D. H. J. Polymath,
+\href{https://arxiv.org/abs/1407.4897}{Variants of the Selberg sieve, and bounded intervals containing many primes},
+\emph{Res. Math. Sci.} \textbf{1} (2014), Art.~12.
+\end{thebibliography}
+\end{document}
